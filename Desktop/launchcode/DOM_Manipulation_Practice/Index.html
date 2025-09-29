@@ -1,0 +1,185 @@
+<!-- document.getElementById().
+The getElementById() method selects an element based on its id attribute. Since id values must be unique, this method always selects a single element.
+Using getElementById() -->
+<!DOCTYPE html>
+<html>
+<head>
+   <title>getElementById Example</title>
+</head>
+<body>
+   <h1 id="main-heading">Hello, world!</h1>
+   <script>
+       const heading = document.getElementById("main-heading");
+       heading.textContent = "Hello, JavaScript!";
+   </script>
+</body>
+</html>
+<!-- What happens?
+getElementById("main-heading") retrieves the <h1> element with the id of main-heading.
+The textContent property updates the text inside the <h1> tag. -->
+
+
+
+
+<!-- document.querySelector()
+The querySelector() method selects the first element that matches a CSS selector. This is useful when selecting elements by class, attribute, or tag name.
+Using querySelector() -->
+<!DOCTYPE html>
+<html>
+<head>
+   <title>querySelector Example</title>
+</head>
+<body>
+  <p class="text">Original text.</p>
+  <p class="text">Another paragraph.</p>
+  <script>
+      const paragraph = document.querySelector(".text");
+      paragraph.style.color = "blue";
+  </script>
+</body>
+</html>
+<!-- What happens?
+querySelector(".text") selects the first <p> element with the class text.
+The style.color property changes the text color of the selected element to blue. -->
+
+
+
+
+<!-- Manipulating the DOM Dynamically
+Once you’ve selected an element, you can use JavaScript to change its content, appearance, or structure. 
+This allows you to create dynamic and interactive web pages. -->
+<!-- Changing Content
+You can use the textContent or innerHTML property to update the content of an element. -->
+<!-- Example: Changing Content -->
+const element = document.getElementById("main-heading");
+element.textContent = "New Heading Text";
+<!-- textContent: Updates the plain text inside the element.
+innerHTML: Can update HTML inside the element, including tags and formatting. -->
+
+
+
+<!-- Adding or Removing Elements
+You can create new elements dynamically with document.createElement() and add them to the DOM with appendChild(). -->
+<!-- Example: Adding an Element -->
+const newElement = document.createElement("p");
+newElement.textContent = "I am a new paragraph!";
+document.body.appendChild(newElement);
+<!-- createElement("p"): Creates a new <p> element.
+appendChild(newElement): Adds the new element to the <body>. -->
+<!-- To remove elements, you can use the remove() method: -->
+element.remove();
+
+
+
+<!-- Styling Elements
+Use the style property to modify the appearance of elements dynamically.
+Example: Styling an Element -->
+const element = document.querySelector(".text");
+element.style.backgroundColor = "yellow";
+element.style.fontSize = "20px";
+<!-- style.backgroundColor: Changes the background color.
+style.fontSize: Adjusts the font size.
+Dynamic styling is useful for creating effects like highlighting selected elements or providing feedback to the user.
+ -->
+
+
+
+<!-- Adding Event Listeners
+Syntax -->
+element.addEventListener(eventType, handlerFunction);
+
+<!-- element: The DOM element you want to attach the listener to.
+eventType: The type of event to listen for (e.g., "click", "mouseover", "input").
+handlerFunction: The function to execute when the event occurs. -->
+
+<!-- Example 1: Handling Click Events -->
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Click Event Example</title>
+</head>
+<body>
+   <button id="alert-button">Click Me</button>
+   <script>
+       const button = document.getElementById("alert-button");
+       button.addEventListener("click", function() {
+           alert("Button clicked!");
+       });
+   </script>
+</body>
+</html>
+<!-- What happens?
+The addEventListener method listens for a click event on the button.
+When the button is clicked, the event handler executes and displays an alert with the message "Button clicked!" -->
+
+<!-- Example 2: Changing Style on Hover -->
+<html>
+<head>
+   <title>Mouseover Event Example</title>
+   <style>
+       #hover-box {
+           width: 200px;
+           height: 200px;
+           background-color: lightgray;
+           margin: 20px;
+       }
+   </style>
+</head>
+<body>
+   <div id="hover-box"></div>
+   <script>
+       const box = document.getElementById("hover-box");
+       box.addEventListener("mouseover", function() {
+           box.style.backgroundColor = "lightblue";
+       });
+       box.addEventListener("mouseout", function() {
+           box.style.backgroundColor = "lightgray";
+       });
+   </script>
+</body>
+</html>
+<!-- What happens?
+The mouseover event changes the background color to light blue when the mouse enters the box.
+The mouseout event reverts the background color to light gray when the mouse leaves. -->
+
+<!-- Example 3: Capturing Input with Keyboard Events
+Keyboard events let you capture and respond to user input in real time. -->
+<!DOCTYPE html>
+<html>
+<head>
+   <title>Input Event Example</title>
+</head>
+<body>
+   <input type="text" id="input-box" placeholder="Type something here">
+   <p id="output"></p>
+   <script>
+       const input = document.getElementById("input-box");
+       const output = document.getElementById("output");
+       input.addEventListener("input", function(event) {
+           output.textContent = `You typed: ${event.target.value}`;
+       });
+   </script>
+</body>
+</html>
+<!-- What happens?
+The input event fires whenever the user types into the input field.
+The event handler updates the <p> element with the current value of the input field. -->
+
+
+
+<!-- Removing Event Listeners
+In some situations, you may want to stop listening for an event, such as disabling a button after it’s clicked. The removeEventListener method detaches an event listener from an element.
+Example: Removing a Click Listener -->
+
+function handleClick() {
+   console.log("Button clicked!");
+}
+
+const button = document.getElementById("alert-button");
+button.addEventListener("click", handleClick);
+// Remove the click event listener
+button.removeEventListener("click", handleClick);
+
+<!-- Key Points:
+The removeEventListener method requires the same function reference used in addEventListener.
+It’s useful for improving performance and preventing unintended behavior. -->
